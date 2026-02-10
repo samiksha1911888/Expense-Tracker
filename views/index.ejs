@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+</head>
+<body>
+
+  <h1>Expense Tracker</h1>
+
+  
+<!-- Filter Form -->
+ <h2>Total Expenses: ₹<%= total %></h2>
+
+<h3>Category-wise Total:</h3>
+<ul>
+  <li>Food: ₹<%= categoryTotals.Food %></li>
+  <li>Travel: ₹<%= categoryTotals.Travel %></li>
+  <li>Bills: ₹<%= categoryTotals.Bills %></li>
+  <li>Others: ₹<%= categoryTotals.Others %></li>
+</ul>
+ <h3>Category-wise Summary Chart</h3>
+<canvas id="categoryChart" width="400" height="200"></canvas>
+
+<form action="/" method="GET">
+  <label for="filter">Filter by Category:</label>
+  <select name="category" id="filter" onchange="this.form.submit()">
+    <option value="">All</option>
+    <option value="Food" <%= selectedCategory === 'Food' ? 'selected' : '' %>>Food</option>
+    <option value="Travel" <%= selectedCategory === 'Travel' ? 'selected' : '' %>>Travel</option>
+    <option value="Bills" <%= selectedCategory === 'Bills' ? 'selected' : '' %>>Bills</option>
+    <option value="Others" <%= selectedCategory === 'Others' ? 'selected' : '' %>>Others</option>
+  </select>
+
+  <label for="month">Filter by Month:</label>
+  <input type="month" name="month" id="month" value="<%= selectedMonth || '' %>" onchange="this.form.submit()" />
+</form>
+
+<!-- Add Expense Form -->
+<form action="/add" method="POST">
+  <input type="text" name="title" placeholder="Expense name" required />
+  <input type="number" name="amount" placeholder="Amount" required />
+  <select name="category" required>
+    <option value="">Select category</option>
+    <option value="Food">Food</option>
+    <option value="Travel">Travel</option>
+    <option value="Bills">Bills</option>
+    <option value="Others">Others</option>
+  </select>
+  <button>Add Expense</button>
+</form>
+
+
+
+
+
+
+  <hr>
+
+  <h2>All Expenses</h2>
+
+<ul>
+  <% expenses.forEach(exp => { %>
+    <li class="<%= exp.amount > 1000 ? 'high-expense' : '' %>">
+  <%= exp.title %> – ₹<%= exp.amount %> – <%= exp.category %>
+  
+  <form action="/delete/<%= exp._id %>" method="POST" style="display:inline;">
+    <button type="submit">Delete</button>
+  </form>
+
+  <a href="/edit/<%= exp._id %>">
+    <button>Edit</button>
+  </a>
+</li>
+
+  <% }) %>
+</ul>
+
+
+<script>
+  const ctx = document.getElementById('categoryChart').getContext('2d');
+  const categoryChart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['Food', 'Travel', 'Bills', 'Others'],
+      datasets: [{
+        label: 'Expenses per Category',
+        data: [
+          <%= categoryTotals.Food %>,
+          <%= categoryTotals.Travel %>,
+          <%= categoryTotals.Bills %>,
+          <%= categoryTotals.Others %>
+        ],
+        backgroundColor: [
+          'rgba(75, 192, 192, 0.6)',
+          'rgba(255, 159, 64, 0.6)',
+          'rgba(255, 99, 132, 0.6)',
+          'rgba(153, 102, 255, 0.6)'
+        ],
+        borderColor: [
+          'rgba(75, 192, 192, 1)',
+          'rgba(255, 159, 64, 1)',
+          'rgba(255, 99, 132, 1)',
+          'rgba(153, 102, 255, 1)'
+        ],
+        borderWidth: 1
+      }]
+    },
+    options: {
+      scales: {
+        y: {
+          beginAtZero: true
+        }
+      }
+    }
+  });
+</script>
+
+</body>
+</html>
+
+

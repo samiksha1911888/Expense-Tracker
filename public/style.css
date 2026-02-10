@@ -1,0 +1,109 @@
+/* Basic body style */
+body {
+  font-family: Arial, sans-serif;
+  padding: 20px;
+  max-width: 800px;
+  margin: auto;
+  background-color: #f9f9f9;
+}
+
+/* Headings */
+h1 {
+  text-align: center;
+  color: #333;
+}
+
+h2 {
+  color: #555;
+}
+
+/* Forms */
+form {
+  margin-bottom: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+form input, form select, form button {
+  padding: 8px;
+  font-size: 14px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+form button {
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+form button:hover {
+  background-color: #45a049;
+}
+
+/* Expense list */
+ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+ul li {
+  background-color: white;
+  margin-bottom: 10px;
+  padding: 12px;
+  border-radius: 5px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Delete button */
+ul li form button {
+  background-color: #f44336;
+}
+
+ul li form button:hover {
+  background-color: #e53935;
+}
+
+/* Labels */
+label {
+  margin-right: 5px;
+  font-weight: bold;
+}
+h2 {
+  color: #222;
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+
+.high-expense {
+  background-color: #ffcccc;
+  font-weight: bold;
+  color: #a60000;
+}
+/* Mobile responsive */
+@media (max-width: 600px) {
+  body {
+    padding: 10px;
+  }
+
+  form {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  ul li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  ul li form, ul li a button {
+    margin-top: 5px;
+  }
+}
