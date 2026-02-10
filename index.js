@@ -3,8 +3,8 @@ require("dotenv").config();
 const express = require("express");
 const app = express();
 const path = require("path");
-const mongoose = require("mongoose");   // ✅ pehle mongoose
-const Expense = require("./models/expense"); // ✅ model baad me
+const mongoose = require("mongoose");   
+const Expense = require("./models/expense"); 
 
 // MongoDB connection
 mongoose.connect(process.env.MONGO_URL)
@@ -47,7 +47,7 @@ app.get("/", async (req, res) => {
   let total = 0;
   expenses.forEach(exp => total += Number(exp.amount));
 
-  // Category-wise total
+  // Category wise total
   const categories = ["Food", "Travel", "Bills", "Others"];
   let categoryTotals = {};
   categories.forEach(cat => {
@@ -67,7 +67,7 @@ app.get("/", async (req, res) => {
 
 
 
-// ADD expense
+// Add expense
 app.post("/add", async (req, res) => {
   // fallback for category if empty
   if (!req.body.category) req.body.category = "Others";
@@ -82,13 +82,13 @@ app.post("/delete/:id", async (req, res) => {
   res.redirect("/");
 });
 
-// EDIT expense form (pre-filled)
+// EDIT expense
 app.get("/edit/:id", async (req, res) => {
   const expense = await Expense.findById(req.params.id);
   res.render("edit", { expense });
 });
 
-// EDIT expense POST (update in DB)
+// EDIT expense 
 app.post("/edit/:id", async (req, res) => {
   await Expense.findByIdAndUpdate(req.params.id, req.body);
   res.redirect("/");
